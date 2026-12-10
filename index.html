@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Khusi ❤️</title>
+
+<style>
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(45deg,#ff758c,#ff7eb3);
+font-family:Arial;
+padding:20px;
+overflow-x:hidden;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+max-width:400px;
+width:100%;
+position:relative;
+z-index:2;
+}
+
+h1{
+color:#ff4d6d;
+font-size:26px;
+}
+
+#message{
+font-size:16px;
+min-height:80px;
+}
+
+button{ 
+padding:12px 20px;
+font-size:16px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:#555;
+color:white;
+}
+
+.heart{
+position:fixed;
+top:100%;
+animation:float 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+@media (max-width:480px){
+
+h1{
+font-size:22px;
+}
+
+#message{
+font-size:14px;
+}
+
+button{
+width:100%;
+margin:6px 0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Hey Cutie ❤️<br>I have something to tell you since long time...</h1>
+
+<p id="message"></p>
+
+<h2>Will you be my girlfriend? 💖</h2>
+
+<button id="yes">Yes ❤️</button>
+<button id="no">No 😢</button>
+
+</div>
+
+<script>
+
+const text = "Hey Khushi ❤️, I don't know how to put this into words, but there's something I've wanted to tell you for a while. We've been friends for quite some time, and honestly, I've always enjoyed having you in my life. But lately, I've started feeling something different. Somewhere along the way, our friendship became a little more special to me, and I realised that I don't see you just as a friend anymore. I love the way you smile, the way you talk, and how even the smallest conversations with you can make my day better. I don't want to rush anything or make things awkward between us. I just don't want to hide what I genuinely feel. I don't know what you feel about me, and that's completely okay. But I'd really like to know if there's a chance we could become something more than just friends. Would you give us a chance? ❤️";
+
+let i = 0;
+
+function typeWriter(){
+if(i < text.length){
+document.getElementById("message").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+typeWriter();
+
+/* YES BUTTON */
+
+document.getElementById("yes").onclick = function(){
+
+alert("You made Aman very happy ❤️");
+
+setTimeout(function(){
+
+window.location.href="https://wa.me/919794279304?text=Hey%20Aman%20I%20clicked%20YES%20on%20your%20proposal%20❤️";
+
+},1000);
+
+}
+
+/* NO BUTTON */
+
+document.getElementById("no").onclick = function(){
+
+alert("It's okay... but Aman still respects your decision 🙂");
+
+setTimeout(function(){
+
+window.location.href="https://wa.me/919794279304?text=Hey%20Aman%20I%20clicked%20NO%20on%20your%20proposal%20but%20let's%20stay%20friends%20🙂";
+
+},1000);
+
+}
+
+/* HEART ANIMATION */
+
+function createHeart(){
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000)
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
